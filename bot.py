@@ -143,12 +143,24 @@ def eligibility(text):
 def check_free(text):
     t = text.lower()
 
-    if any(x in t for x in [
-        "entry fee", "registration fee", "participation fee"
-    ]) and not any(x in t for x in FREE_WORDS):
-        return False
+    free = any(x in t for x in FREE_WORDS)
 
-    return any(x in t for x in FREE_WORDS)
+    reward = any(x in t for x in REWARD_WORDS)
+
+    fee_mentioned = any(x in t for x in [
+        "entry fee", "registration fee",
+        "participation fee"
+    ])
+
+    # Accept free competitions or competitions
+    # mentioning a prize/reward.
+    if free:
+        return True
+
+    if reward and not fee_mentioned:
+        return True
+
+    return False
 
 
 def scan():
